@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Service": {
+      "title": "Service",
+      "description": "A nail salon service offered to clients.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Name of the service (e.g., Manicure)." },
+        "description": { "type": "string", "description": "Short description of the service." },
+        "price": { "type": "string", "description": "Price of the service (e.g., $35)." },
+        "icon": { "type": "string", "description": "Icon identifier for the service." },
+        "image": { "type": "string", "description": "Image URL for the service." }
+      },
+      "required": ["name", "price"]
+    },
+    "Availability": {
+      "title": "Availability",
+      "description": "Daily availability settings managed by the admin.",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string", "format": "date", "description": "The date (YYYY-MM-DD)." },
+        "isClosed": { "type": "boolean", "description": "Whether the salon is closed on this date." },
+        "slots": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "time": { "type": "string", "description": "Time of the slot (e.g., 09:00 AM)." },
+              "isBooked": { "type": "boolean", "description": "Whether the slot is already booked." },
+              "isAvailable": { "type": "boolean", "description": "Whether the slot is available for booking." }
+            }
+          }
+        }
+      },
+      "required": ["date", "isClosed", "slots"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A client's appointment booking.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "description": "Client's full name." },
+        "email": { "type": "string", "format": "email", "description": "Client's email address." },
+        "phone": { "type": "string", "description": "Client's contact number." },
+        "service": { "type": "string", "description": "The service booked." },
+        "date": { "type": "string", "format": "date", "description": "Date of the appointment." },
+        "time": { "type": "string", "description": "Time of the appointment." },
+        "facebook": { "type": "string", "description": "Client's Facebook handle." },
+        "instagram": { "type": "string", "description": "Client's Instagram handle." },
+        "notes": { "type": "string", "description": "Special requests or notes." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the booking was made." },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"], "description": "Status of the booking." }
+      },
+      "required": ["fullName", "email", "phone", "service", "date", "time"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Global application settings.",
+      "type": "object",
+      "properties": {
+        "currency": { "type": "string", "description": "The currency symbol to use (e.g., $, ₱, €)." }
+      },
+      "required": ["currency"]
+    }
+  },
+  "firestore": {
+    "services": {
+      "schema": "Service",
+      "description": "Collection of services offered by the salon."
+    },
+    "availability": {
+      "schema": "Availability",
+      "description": "Collection of daily availability settings."
+    },
+    "bookings": {
+      "schema": "Booking",
+      "description": "Collection of client appointment bookings."
+    },
+    "settings": {
+      "schema": "AppSettings",
+      "description": "Global application settings."
+    }
+  }
+}
