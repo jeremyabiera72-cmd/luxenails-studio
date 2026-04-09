@@ -1,20 +1,16 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
 
-# Run and deploy your AI Studio app
+# :Luxenails
 
-This contains everything you need to run your app locally.
+A web application which it have a Booking system, can upload new service and can see the booking time and date availability
+## Authors
 
-View your app in AI Studio: https://ai.studio/apps/9cb444ee-5731-4b0d-be95-e1720911b026
+- [Yumi Dev](https://www.tiktok.com/@yumi.developer?_r=1&_t=ZS-94ioOOneiUz)
 
-## Run Locally
+## 🚀 Features of the website
+- this website have a booking system 
+- can set available time and schedule
+- can recieve the data properly that the client Generate or give
+- Seperated Admin
+- Can upload or set new service specially this is a Nails service
 
-**Prerequisites:**  Node.js
-
-
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+****
